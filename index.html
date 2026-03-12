@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Writer & Filmmaker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf7f2;
+      --ink: #1c1a17;
+      --brown: #5c3d2e;
+      --amber: #c8853a;
+      --muted: #8c7b6e;
+      --border: #ddd5c8;
+      --section-bg: #f0ebe0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--warm-white);
+      color: var(--ink);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--amber); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 4rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(200, 133, 58, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(92, 61, 46, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-rule {
+      width: 3px;
+      height: 80px;
+      background: var(--amber);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--ink);
+      max-width: 700px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.55s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--brown);
+    }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.75s;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.9s;
+    }
+
+    .btn-primary {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--warm-white);
+      background: var(--brown);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--amber); transform: translateY(-2px); }
+
+    .btn-outline {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brown);
+      background: transparent;
+      border: 1px solid var(--brown);
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--brown);
+      color: var(--warm-white);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 4rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.2s;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 50px;
+      background: var(--amber);
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 7rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+    }
+
+    .section-title-group h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .section-title-group p {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-top: 0.3rem;
+    }
+
+    /* ── WRITING ── */
+    #writing { background: var(--section-bg); }
+
+    .writing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2px;
+    }
+
+    .writing-card {
+      background: var(--warm-white);
+      padding: 2.4rem 2rem;
+      position: relative;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .writing-card:hover { transform: translateY(-4px); }
+
+    .writing-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--amber);
+      transition: width 0.4s ease;
+    }
+
+    .writing-card:hover::after { width: 100%; }
+
+    .card-genre {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.8rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-pub {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .card-excerpt {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: #5a5148;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      border-bottom: 1px solid var(--amber);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    .card-link:hover { color: var(--amber); }
+
+    /* ── FILM ── */
+    #film { background: var(--warm-white); }
+
+    .film-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .film-card {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .film-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .film-thumb-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2a1f17 0%, #1c1a17 50%, #3d2b1e 100%);
+      transition: transform 0.4s ease;
+    }
+
+    .film-card:hover .film-thumb-inner { transform: scale(1.03); }
+
+    .film-placeholder-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .film-play {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px; height: 56px;
+      border: 1.5px solid rgba(200,133,58,0.7);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .film-card:hover .film-play {
+      border-color: var(--amber);
+      background: rgba(200,133,58,0.15);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .film-play svg { margin-left: 4px; }
+
+    .film-info { padding: 1.2rem 0 0; }
+
+    .film-year {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .film-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0.3rem 0 0.5rem;
+    }
+
+    .film-desc {
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--section-bg); }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-portrait {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #d4c4b0 0%, #b8a898 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .portrait-icon {
+      width: 60px; height: 60px;
+      border: 1.5px solid rgba(92,61,46,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-hint {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(92,61,46,0.4);
+    }
+
+    .about-portrait-accent {
+      position: absolute;
+      bottom: -1px; left: -1px;
+      width: 60px; height: 60px;
+      border-bottom: 3px solid var(--amber);
+      border-left: 3px solid var(--amber);
+    }
+
+    .about-portrait-accent2 {
+      position: absolute;
+      top: -1px; right: -1px;
+      width: 40px; height: 40px;
+      border-top: 3px solid var(--amber);
+      border-right: 3px solid var(--amber);
+    }
+
+    .about-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text h3 em {
+      font-style: italic;
+      color: var(--brown);
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: #5a5148;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-details {
+      display: flex;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-item label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .detail-item span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--ink); }
+
+    #contact .section-number { color: rgba(255,255,255,0.07); }
+    #contact .section-title-group h2 { color: var(--cream); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-left p {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.9;
+      color: rgba(245,240,232,0.6);
+      margin-bottom: 2rem;
+    }
+
+    .contact-email {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,133,58,0.3);
+      padding-bottom: 4px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-email:hover { border-color: var(--amber); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .form-group label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--cream);
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.88rem;
+      padding: 0.9rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--amber); }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(245,240,232,0.2); }
+
+    .btn-send {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--amber);
+      border: none;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-send:hover { background: #d4914a; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #141210;
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    footer p {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: rgba(245,240,232,0.25);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.4rem; }
+      section { padding: 5rem 1.5rem; }
+      #home { padding: 0 1.5rem 5rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .film-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-name">Your Name</a>
+    <ul class="nav-links">
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#film">Film</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-texture"></div>
+    <div class="hero-rule"></div>
+    <p class="hero-eyebrow">Writer &amp; Filmmaker</p>
+    <h1 class="hero-title">Stories told in <em>words</em><br>and light.</h1>
+    <p class="hero-sub">Narrative work across page and screen — exploring the quiet tensions of ordinary life.</p>
+    <div class="hero-cta">
+      <a href="#writing" class="btn-primary">Read My Work</a>
+      <a href="#film" class="btn-outline">Watch Films</a>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="section-header reveal">
+      <span class="section-number">01</span>
+      <div class="section-title-group">
+        <h2>Writing</h2>
+        <p>Essays, Fiction &amp; Criticism</p>
+      </div>
+    </div>
+
+    <div class="writing-grid">
+      <div class="writing-card reveal">
+        <p class="card-genre">Personal Essay</p>
+        <h3 class="card-title">The Weight of Inherited Rooms</h3>
+        <p class="card-pub">Published in <em>The Sun Magazine</em>, 2024</p>
+        <p class="card-excerpt">A meditation on the objects left behind and what we carry without knowing we've picked them up.</p>
+        <a href="#" class="card-link">Read Essay →</a>
+      </div>
+      <div class="writing-card reveal">
+        <p class="card-genre">Short Fiction</p>
+        <h3 class="card-title">Late Migration</h3>
+        <p class="card-pub">Published in <em>Ploughshares</em>, 2023</p>
+        <p class="card-excerpt">Two sisters drive across three states to settle their mother's estate. What neither says fills the car.</p>
+        <a href="#" class="card-link">Read Story →</a>
+      </div>
+      <div class="writing-card reveal">
+        <p class="card-genre">Criticism</p>
+        <h3 class="card-title">On Slowness in Contemporary Cinema</h3>
+        <p class="card-pub">Published in <em>Film Comment</em>, 2024</p>
+        <p class="card-excerpt">What directors like Reichardt and Ackerman understood about time that blockbusters have forgotten.</p>
+        <a href="#" class="card-link">Read Essay →</a>
+      </div>
+      <div class="writing-card reveal">
+        <p class="card-genre">Short Fiction</p>
+        <h3 class="card-title">Everything That Fits in a Jar</h3>
+        <p class="card-pub">Published in <em>One Story</em>, 2023</p>
+        <p class="card-excerpt">A widow learns to can tomatoes from a neighbor she's never spoken to until the summer everything changed.</p>
+        <a href="#" class="card-link">Read Story →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM -->
+  <section id="film">
+    <div class="section-header reveal">
+      <span class="section-number">02</span>
+      <div class="section-title-group">
+        <h2>Film</h2>
+        <p>Short Films &amp; Documentaries</p>
+      </div>
+    </div>
+
+    <div class="film-grid">
+      <div class="film-card reveal">
+        <div class="film-thumb">
+          <div class="film-thumb-inner">
+            <p class="film-placeholder-text">Replace with Vimeo embed or thumbnail</p>
+          </div>
+          <div class="film-play">
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+              <path d="M1 1.5l14 7.5-14 7.5V1.5z" fill="none" stroke="#C8853A" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="film-info">
+          <p class="film-year">2024 · Short Film · 18 min</p>
+          <h3 class="film-title">Overwintering</h3>
+          <p class="film-desc">A beekeeper in rural Vermont tends her hives through a long winter and waits for something she can't name.</p>
+        </div>
+      </div>
+
+      <div class="film-card reveal">
+        <div class="film-thumb">
+          <div class="film-thumb-inner">
+            <p class="film-placeholder-text">Replace with Vimeo embed or thumbnail</p>
+          </div>
+          <div class="film-play">
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+              <path d="M1 1.5l14 7.5-14 7.5V1.5z" fill="none" stroke="#C8853A" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="film-info">
+          <p class="film-year">2023 · Documentary · 32 min</p>
+          <h3 class="film-title">The People Who Stay</h3>
+          <p class="film-desc">Portraits of three residents who remained in a post-industrial town after the mill closed in 2009.</p>
+        </div>
+      </div>
+
+      <div class="film-card reveal">
+        <div class="film-thumb">
+          <div class="film-thumb-inner">
+            <p class="film-placeholder-text">Replace with Vimeo embed or thumbnail</p>
+          </div>
+          <div class="film-play">
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+              <path d="M1 1.5l14 7.5-14 7.5V1.5z" fill="none" stroke="#C8853A" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="film-info">
+          <p class="film-year">2022 · Short Film · 12 min</p>
+          <h3 class="film-title">Flood Season</h3>
+          <p class="film-desc">A father and teenage son sandbag their home for the fourth year running. Neither speaks about what they're really protecting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header reveal">
+      <span class="section-number">03</span>
+      <div class="section-title-group">
+        <h2>About</h2>
+        <p>Background &amp; Approach</p>
+      </div>
+    </div>
+
+    <div class="about-inner">
+      <div class="about-portrait reveal">
+        <div class="portrait-placeholder">
+          <div class="portrait-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(92,61,46,0.4)" stroke-width="1.2">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <p class="portrait-hint">Add your photo</p>
+        </div>
+        <div class="about-portrait-accent"></div>
+        <div class="about-portrait-accent2"></div>
+      </div>
+
+      <div class="about-text reveal">
+        <h3>Work that lives at the edge of <em>documentary</em> and imagination.</h3>
+        <p>Replace this with your own bio. Talk about where you're from, what draws you to the work, what you're after when you sit down to write or pick up a camera.</p>
+        <p>This is a good place to mention publications, festivals, residencies, or collaborators. Keep it personal — people want to know who made the thing, not just what was made.</p>
+        <p>A final line about what you're currently working on or what kinds of projects you're open to.</p>
+
+        <div class="about-details">
+          <div class="detail-item">
+            <label>Based in</label>
+            <span>Your City</span>
+          </div>
+          <div class="detail-item">
+            <label>Available for</label>
+            <span>Commissions &amp; Collaborations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <span class="section-number">04</span>
+      <div class="section-title-group">
+        <h2>Contact</h2>
+        <p>Get in Touch</p>
+      </div>
+    </div>
+
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <p>Whether you're an editor, collaborator, festival programmer, or just a reader who wants to say hello — I'd love to hear from you.</p>
+        <a href="mailto:hello@yourname.com" class="contact-email">hello@yourname.com</a>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="What's on your mind?"></textarea>
+        </div>
+        <button type="submit" class="btn-send">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Your Name. All rights reserved.</p>
+    <p>Built with care. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Sticky nav shrink
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.padding =
+        window.scrollY > 60 ? '1rem 4rem' : '1.4rem 4rem';
+    });
+
+    // Form submit placeholder
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-send');
+      btn.textContent = 'Sent ✓';
+      btn.style.background = '#5c3d2e';
+      setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; }, 3000);
+    }
+  </script>
+</body>
+</html>
